@@ -1,7 +1,17 @@
 # Ham on the Can 100
 
-- Source of truth is the corrected February 19, 2026 NCVEC Technician pool. Check the import with `python tools/import_pool.py path-to-pdf --check` using pypdf.
-- [Course plan and sample](docs/curriculum.md) cover 100 lessons. Keep lesson IDs stable for saved progress.
-- Two-account Microsoft sign-in and versioned D1 saves have local tests with simulated Microsoft responses and SQLite. Run `node --test` from the project root.
-- [Deployment and device checks](docs/setup.md) include Cloudflare, Microsoft, iPhone and Samsung steps. Real sign-in, offline recovery and cross-device sync need confirmation on the deployed app.
-- For the local parallel build, resume from the private run register. Keep secrets and personal details out of Git.
+The [course](docs/curriculum.md) covers all 409 questions in the February 19, 2026 corrected NCVEC Technician pool. Each question appears once across 100 lessons. The course includes 35 topic groups, three diagrams and 409 explanations.
+
+Cloudflare Workers serves the app. The D1 tables are ready. The API stays locked until Microsoft sign-in is configured.
+
+## Verified
+
+- All 31 tests passed with `node --test`.
+- WebKit and Chromium passed offline study and recovery tests with simulated accounts.
+- Chromium reached the deployed site using public DNS, cached the course and reopened offline.
+
+## Next session
+
+1. Check the network first. The PC’s default DNS returned `0.0.0.0` for the site.
+2. The user deferred Microsoft setup. Wait until they are ready before prompting for sign-in. Resume from the private run register to find the local registration helper. Keep credentials out of Git.
+3. Follow the [device checks](docs/setup.md) on iPhone and Samsung. Verify sign-in from each home-screen icon, session persistence, offline recovery, separate progress and live sync.
