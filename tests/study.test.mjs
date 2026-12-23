@@ -143,6 +143,8 @@ test('cloud saves include answer made during earlier request, fresh stats and se
   assert.equal(a.sync(), saving)
   assert.equal(await saving, 'saved')
   assert.equal(requests.length, 2)
+  assert.ok(requests[0].state.submission)
+  assert.notEqual(requests[0].state.submission, requests[1].state.submission)
   assert.equal(requests[0].state.active.reading, true)
   assert.equal(requests[1].stats.completed, 1)
   const other = {completed: 3, correct: 4, attempts: 5, best: 28}
@@ -181,6 +183,63 @@ test('lost response followed by more offline edits survives restart and reconnec
   assert.deepEqual(study(server).state, a.state)
 })
 
+test('lost first exam save followed by 70 offline changes syncs after restart', async () => {
+  let server = fresh
+  let connected = true
+  globalThis.fetch = async (url, options) => {
+    if (!connected) throw new Error('No signal')
+    if (url === '/api/me') return Response.json(server)
+    const body = JSON.parse(options.body)
+    if (body.version !== server.version) return new Response(null, {status: 409})
+    server = {...server, state: body.state, version: server.version + 1}
+    if (server.version === 1) {
+      connected = false
+      throw new Error('Lost response')
+    }
+    return Response.json({version: server.version})
+  }
+  const a = study(fresh)
+  a.start('exam')
+  assert.equal(await a.sync(), 'offline')
+  for (const id of a.state.active.ids) {
+    assert.ok(a.answer(lookup.get(id).answer))
+    assert.equal(await a.sync(), 'offline')
+    assert.ok(a.next())
+    assert.equal(await a.sync(), 'offline')
+  }
+  const restarted = study()
+  connected = true
+  assert.equal(await restarted.sync(), 'saved')
+  assert.equal(server.version, 2)
+  assert.equal(server.state.stats.best, 35)
+  assert.deepEqual(server.state.active, a.state.active)
+  assert.deepEqual(study(server).state, a.state)
+})
+
+test('a lost save from a previous app version can still be recognized', async () => {
+  const a = study()
+  a.start('lesson')
+  const key = 'ham.study.v1.1'
+  const old = JSON.parse(localStorage.getItem(key))
+  delete old.submission
+  old.pending = [old.state.revision]
+  localStorage.setItem(key, JSON.stringify(old))
+  const upgraded = study()
+  upgraded.beginQuiz()
+  upgraded.answer(2)
+  const server = {...fresh, version: 1, state: old.state}
+  const b = study(server)
+  const writes = []
+  globalThis.fetch = async (url, options) => {
+    writes.push(JSON.parse(options.body))
+    return Response.json({version: 2})
+  }
+  assert.equal(await b.sync(), 'saved')
+  assert.equal(writes[0].version, 1)
+  assert.deepEqual(writes[0].state.active.answers, [2])
+  assert.equal(JSON.parse(localStorage.getItem(key)).pending, undefined)
+})
+
 test('expired session, stale tab and competing writes cannot erase offline work', async () => {
   const old = study()
   const a = study()
@@ -191,7 +250,7 @@ test('expired session, stale tab and competing writes cannot erase offline work'
   assert.equal(await old.sync(), 'conflict')
   globalThis.fetch = async () => new Response(null, {status: 401})
   assert.equal(await a.sync(), 'expired')
-  const newer = {...fresh, version: 3, state: {revision: 'different-writer'}}
+  const newer = {...fresh, version: 1, state: {revision: 'different-writer'}}
   globalThis.fetch = async url => url === '/api/me' ? Response.json(newer) : new Response(null, {status: 409})
   assert.equal(await a.sync(), 'conflict')
   assert.deepEqual(study(newer).state, a.state)

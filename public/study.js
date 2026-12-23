@@ -48,7 +48,7 @@ export function createStudy(user, questions, lessons, remote) {
   const key = 'ham.study.v1.' + user
   let raw = localStorage.getItem(key)
   let cache = raw === null ? {
-    version: 0, state: fresh(), other: null, dirty: false, pending: []
+    version: 0, state: fresh(), other: null, dirty: false, submission: null
   } : JSON.parse(raw)
   let stopped = false
   let syncing = null
@@ -80,11 +80,15 @@ export function createStudy(user, questions, lessons, remote) {
     } else if (me.version !== cache.version) {
       // The previous PUT might have worked even though its reply was lost.
       // Recognize only our own submissions, never overwrite a different writer.
-      if (me.version !== cache.version + 1 || !cache.pending.includes(me.state?.revision)) {
+      const ours = cache.submission && cache.submission === me.state?.submission
+      // Older saved sessions tracked individual attempted revisions.
+      const legacy = cache.pending?.includes(me.state?.revision)
+      if (me.version !== cache.version + 1 || !(ours || legacy)) {
         return 'conflict'
       }
       next.dirty = cache.state.revision !== me.state.revision
-      next.pending = []
+      next.submission = null
+      delete next.pending
     }
     save(next)
     return 'saved'
@@ -183,15 +187,15 @@ export function createStudy(user, questions, lessons, remote) {
       }
       while (cache.dirty && !stopped) {
         const {version, state} = cache
-        // Keep the revision across a crash or a lost response. A later edit
-        // can then follow a successful write without replaying any answers.
-        if (!cache.pending.includes(state.revision)) {
-          save({...cache, pending: [...cache.pending, state.revision].slice(-16)})
-        }
+        // Only one PUT for this base version can succeed. Tag all our attempts
+        // with the same locally generated ID until we know which edit won.
+        // This survives any number of offline edits without growing a queue.
+        if (!cache.submission) save({...cache, submission: crypto.randomUUID()})
+        const snapshot = {...state, submission: cache.submission}
         const result = await fetch('/api/progress', {
           method: 'PUT', signal: AbortSignal.timeout(12000),
           headers: {'Content-Type': 'application/json', 'X-Study-User': user},
-          body: JSON.stringify({user, version, state, stats: state.stats})
+          body: JSON.stringify({user, version, state: snapshot, stats: state.stats})
         })
         if (result.status === 401) return 'expired'
         if (result.status === 409) {
@@ -203,7 +207,7 @@ export function createStudy(user, questions, lessons, remote) {
         if (!result.ok) return 'offline'
         const ack = await result.json()
         if (ack.version !== version + 1) return 'conflict'
-        save({...cache, version: ack.version, pending: [], dirty: cache.state !== state})
+        save({...cache, version: ack.version, submission: null, pending: undefined, dirty: cache.state !== state})
       }
       return stopped ? 'expired' : 'saved'
     } catch {
