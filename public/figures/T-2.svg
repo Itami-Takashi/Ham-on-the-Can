@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 202" role="img" aria-labelledby="title desc">
+  <title id="title">Figure T-2</title>
+  <desc id="desc">Left loop with circular 1, rectangular 2 and a tilted blade between two contacts at 3. Twin coils around two lines at 4 lead to a triangle and bar at 5. Branch 6 has parallel straight and curved plates. Zigzag 7 feeds triangle and bar 8 with two outward arrows. Along the top, 9 is a zigzag with an adjustable tap. At right, 10 is a triangle with a bent bar.</desc>
+  <rect width="420" height="202" fill="white"/>
+  <g stroke="#101820" fill="none" stroke-width="2" stroke-linejoin="round">
+    <circle cx="26" cy="99" r="15"/>
+    <path stroke-width="5" d="M18 92h16m-16 14h16"/>
+    <path d="M26 92V41H53m23 0h10m8-1 15-7m7 8h18v31M26 106v46h108v-24"/>
+    <path d="M53 37h23v8H53ZM57 37v8m15-8v8"/>
+    <circle cx="90" cy="41" r="4"/>
+    <circle cx="112" cy="41" r="4"/>
+    <path d="M134 72h5a7 7 0 0 1 0 14h-5 5a7 7 0 0 1 0 14h-5 5a7 7 0 0 1 0 14h-5 5a7 7 0 0 1 0 14h-5"/>
+    <path d="M154 68v64m10-64v64"/>
+    <path d="M184 72h-5a7 7 0 0 0 0 14h5-5a7 7 0 0 0 0 14h5-5a7 7 0 0 0 0 14h5-5a7 7 0 0 0 0 14h5"/>
+    <path d="M184 128v31m0-87V41h138M348 41h52"/>
+    <circle cx="404" cy="41" r="4"/>
+    <path d="M229 33v16M258 41v63m-13 0h26m-26 9q13-8 26 0m-13-4v36"/>
+    <path d="M307 41v24l8 2-16 4 16 4-16 4 16 4-16 4 8 2v70m-7-38h14"/>
+    <path stroke-width="1.6" d="M315 115l12 8m-11-1 9 6"/>
+    <path d="M322 41l2-8 4 16 4-16 4 16 4-16 4 16 4-8m11 0v25h-23V53"/>
+    <path d="M376 41v34m-6 3v-3h12v-3m-6 15v34"/>
+    <path fill="#101820" d="M217 35l12 6-12 6ZM301 109h12l-6 12ZM370 87h12l-6-12Z"/>
+    <path fill="#101820" stroke="none" d="M336 50l-4 8h8ZM330 125l-8-1 3-5ZM328 130l-8-1 3-5Z"/>
+    <g fill="#101820">
+      <circle cx="258" cy="41" r="3"/>
+      <circle cx="307" cy="41" r="3"/>
+      <circle cx="359" cy="41" r="3"/>
+      <circle cx="376" cy="41" r="3"/>
+    </g>
+    <path d="M174 168l4-9h12l-4 9m-6 0 4-9M248 154l4-9h12l-4 9m-6 0 4-9M297 168l4-9h12l-4 9m-6 0 4-9M366 130l4-9h12l-4 9m-6 0 4-9"/>
+  </g>
+  <g fill="#101820" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="20">
+    <text x="55" y="106">1</text>
+    <text x="65" y="24">2</text>
+    <text x="101" y="24">3</text>
+    <text x="159" y="59">4</text>
+    <text x="224" y="24">5</text>
+    <text x="231" y="116">6</text>
+    <text x="287" y="85">7</text>
+    <text x="287" y="122">8</text>
+    <text x="335" y="24">9</text>
+    <text x="351" y="91">10</text>
+    <text x="210" y="193" font-size="17">Figure T-2</text>
+  </g>
+</svg>

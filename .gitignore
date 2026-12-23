@@ -1,0 +1,11 @@
+/parallel-build/
+/.parallel/
+/*.pdf
+/.wrangler/
+/node_modules/
+/public/icons/*.png
+/.dev.vars*
+/.env*
+/.secrets*
+/wrangler.local.*
+/*.log
