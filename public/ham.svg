@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 292" role="img" aria-labelledby="title">
+  <title id="title">A pink ham in headphones calling CQ from a porcelain throne</title>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <circle cx="3" cy="3" r="1.35" fill="#112e39"/>
+    </pattern>
+  </defs>
+  <circle cx="190" cy="148" r="133" fill="#ffbe38"/>
+  <path fill="url(#dots)" opacity=".22" d="M59 137Q131 35 260 94L317 110A133 133 0 0 1 60 175Z"/>
+  <ellipse fill="#112e39" cx="184" cy="270" rx="133" ry="9"/>
+  <g stroke="#112e39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf4">
+    <!-- Tank, handle, bowl and foot -->
+    <path d="M70 138h68l14 73h-38l-6 49h-21z"/>
+    <path d="M75 141h60l3 15H78z" fill="#b8e6d7" stroke="none"/>
+    <rect x="63" y="127" width="82" height="17" rx="8"/>
+    <path d="M75 161h18" stroke-width="7"/>
+    <path d="M102 203h148q-10 31-51 40l-3 15q13 2 13 11H92q0-10 12-12l5-26z"/>
+    <path d="M110 212h132q-3 5-12 9H121q8 27-8 42h-12q0-2 6-4l5-30z" fill="#9ad8d1" stroke="none"/>
+    <path d="M215 229q-14 6-37 6" stroke-width="3" fill="none"/>
+    <rect x="96" y="191" width="160" height="20" rx="10"/>
+    <path d="M115 191q-13-29 19-55l75-14q15 26 9 68q-54 11-103 1Z" fill="#ff9687"/>
+    <path d="M107 180q-13 3-15-8q-1-7 5-7q6 0 5 7q0 4-6 5" fill="none" stroke-width="3.5"/>
+    <path d="M193 176q14-11 31-3l42 28-14 19-52-24" fill="#ff9687"/>
+    <path d="M251 219l16-20q12 4 9 17l-6 1 2 5q-10 7-21-3Z" fill="#112e39"/>
+    <!-- Yellow club shirt -->
+    <path d="M111 155q6-23 31-41l60 7q13 17 23 43-48 19-121 1z" fill="#148d81"/>
+    <path d="M121 148l-6 13 17 2q0-7 2-11z" fill="url(#dots)" stroke="none"/>
+    <!-- Headband and pig ears -->
+    <path d="M117 92C94 4 226-5 236 79" stroke-width="17" fill="none"/>
+    <path d="M117 92C94 4 226-5 236 79" stroke="#15968b" stroke-width="7" fill="none"/>
+    <path fill="#ff9687" d="M145 61Q125 36 106 46q-7 12 13 38m73-32q10-29 31-26 9 8 1 37"/>
+    <path d="M207 46l8-9-1 11m-96 8 9 8-6 4" fill="#c35051" stroke="none"/>
+    <!-- Earcup behind head -->
+    <rect x="218" y="59" width="31" height="51" rx="13" fill="#15877b"/>
+    <path fill="#ffad98" d="M139 61q33-28 74-11 26 12 24 44 17 33-20 47-36 14-72-5-32-18-15-63"/>
+    <path fill="#f86f69" stroke="none" d="M133 103q16 30 51 34l16 6q-63 3-67-40"/>
+    <path d="M175 76q4-6 11-5m23-5q6-4 11 0" fill="none" stroke-width="3"/>
+    <path d="M185 89v4m31-12v4" stroke-width="8"/>
+    <ellipse cx="171" cy="104" rx="10" ry="6" fill="#fc7869" stroke="none"/>
+    <path d="M181 115q13 14 24 6-10 26-24-6Z" fill="#112e39" stroke-width="3"/>
+    <g transform="rotate(-11 220 105)">
+      <rect x="198" y="90" width="49" height="30" rx="15" fill="#fb7e7c" stroke-width="4"/>
+      <path d="M215 103v5m17-5v5" stroke-width="6"/>
+    </g>
+    <g transform="rotate(-12 126 96)">
+      <rect x="109" y="67" width="38" height="61" rx="14" fill="#128e82"/>
+      <rect x="103" y="76" width="25" height="43" rx="10" fill="#64d7c2"/>
+      <path d="M112 86v17" stroke="#fffdf4" stroke-width="4"/>
+    </g>
+    <!-- Handheld and raised hoof -->
+    <g transform="rotate(12 270 147)">
+      <path d="M286 117V54" stroke-width="7"/>
+      <path d="M265 123v-15" stroke-width="10"/>
+      <rect x="252" y="117" width="43" height="64" rx="7" fill="#ff6643"/>
+      <rect x="260" y="126" width="27" height="15" rx="2" stroke-width="3" fill="#fff6df"/>
+      <path d="M265 134h6m5 0h3m-9 17h15m-15 7h15m-15 7h15" stroke-width="3"/>
+    </g>
+    <path d="M176 155q4 19 37 21l30-6-1-20-32 2-10-8" fill="#ffad98"/>
+    <path d="M238 149q10-10 21-1l-2 7 7 2q1 11-20 12Z" fill="#112e39"/>
+    <path d="M163 166q17 3 31-24l-21-10q-15 9-14 26" fill="#26b6a3"/>
+    <path d="M299 38q-12 3-15 15m13-27q-22 5-25 26m38-6q10 6 9 17m-4-28q18 8 17 29" fill="none" stroke-width="4"/>
+    <!-- Stars and sparks -->
+    <path d="M62 59l-8 24 14-4-4 23 24-34-15 4 6-19zM320 171l-11 21 14-4-7 19 25-28-13 1 6-16z" stroke-width="4" fill="#fff6df"/>
+    <path d="M38 164v19m-9-9h18m292-67v18m-9-9h18M66 222v14m-7-7h14" stroke-width="4"/>
+    <circle cx="352" cy="145" r="2"/>
+  </g>
+</svg>
