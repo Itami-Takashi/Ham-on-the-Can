@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 345" role="img" aria-labelledby="title desc">
+  <title id="title">Figure T-3</title>
+  <desc id="desc">Signal enters at 1. Two pairs of vertical plates crossed by diagonal arrows, the first marked 2, lead to inverted triangle 4 on a vertical line. From their midpoint, coil 3 with an adjustable tap connects to the ground symbol below.</desc>
+  <rect width="300" height="345" fill="white"/>
+  <g stroke="#101820" fill="none" stroke-width="2" stroke-linejoin="round">
+    <path d="M42 116c12 10-12 14 0 24m0-12h49m13 0h104m13 0h45V70M151 128v37"/>
+    <path stroke-width="3" d="M91 109v38m13-38v38m104-38v38m13-38v38M246 40h40l-20 30ZM266 40v30"/>
+    <path d="M74 147l43-34m74 34 43-34"/>
+    <path fill="#101820" d="M118 112l-8 2 6 6ZM235 112l-8 2 6 6Z"/>
+    <path d="M156 165h-6a10 10 0 0 0 0 20h6-6a10 10 0 0 0 0 20h6-6a10 10 0 0 0 0 20h6-6a10 10 0 0 0 0 20h6"/>
+    <path d="M151 245v52m0-34h36v-58h-29M135 310l6-13h20l-6 13m-10 0 6-13"/>
+    <path fill="#101820" d="M156 205l8-4v8Z"/>
+    <circle fill="#101820" cx="151" cy="128" r="4"/>
+    <circle fill="#101820" cx="151" cy="263" r="4"/>
+  </g>
+  <g fill="#101820" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="21">
+    <text x="18" y="135">1</text>
+    <text x="98" y="96">2</text>
+    <text x="118" y="214">3</text>
+    <text x="266" y="27">4</text>
+    <text x="150" y="336" font-size="16">Figure T-3</text>
+  </g>
+</svg>
