@@ -28,15 +28,20 @@ test('service worker caches study material and retries missing lessons, never in
     match: async path=>saved.get(path), put: async (path,data)=>saved.set(path,data),
     keys: async ()=>[...saved.keys()].map(path=>({url:origin+path}))
   }
-  let published=false
+  let published=false,claimed=false
+  const removed=[],requests=[]
+  const first = Promise.withResolvers()
   const worker = {
     location:{origin}, addEventListener(key,fn){listeners[key]=fn},
-    clients:{claim(){},matchAll:async()=>[{postMessage:data=>counts.push(data.readings)}]}
+    clients:{claim(){claimed=true},matchAll:async()=>[{postMessage:data=>counts.push(data.readings)}]}
   }
   runInNewContext(read('sw.js'), {
-    self:worker, Request:class {constructor(path){this.path=path}}, URL,
-    caches:{open:async()=>cache,keys:async()=>[]},
-    fetch:async path=> {
+    self:worker, Request:class {constructor(path){this.path=path}}, URL, AbortSignal,
+    caches:{open:async()=>cache,keys:async()=>['ham100-old','unrelated'],delete:async name=>removed.push(name)},
+    fetch:async (path,options)=> {
+      if (typeof path!=='string') return Response.json({reading:'on demand'})
+      requests.push([path,options.signal])
+      if (path.endsWith('001.json')) await first.promise
       if (!published && path.endsWith('100.json')) return new Response('missing',{status:404})
       return Response.json({reading:'example'})
     }
@@ -45,12 +50,25 @@ test('service worker caches study material and retries missing lessons, never in
   const event={waitUntil(p){result=p}}
   listeners.install(event)
   await result
+  assert(!saved.has('/index.html'))
   listeners.activate(event)
+  // Even a hung reading request must never hold the activation promise open.
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(requests.length,0)
+  await result
+  assert.equal(claimed,true)
+  assert.deepEqual(removed,['ham100-old'])
+  listeners.message({...event,data:'download'})
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(requests.length,6)
+  assert(requests.every(([,signal])=>signal instanceof AbortSignal))
+  assert.deepEqual(counts,[])
+  first.resolve()
   await result
   assert.deepEqual(counts,[99])
   for (const key of ['/','/app.js','/study.js','/data/lessons.json','/data/questions.json','/figures/T-3.svg','/data/readings/001.json']) assert(saved.has(key),key)
   published=true
-  listeners.message({...event,data:'download'})
+  listeners.message({...event,data:'retry'})
   await result
   assert.deepEqual(counts,[99,100])
   let intercepted
@@ -61,8 +79,69 @@ test('service worker caches study material and retries missing lessons, never in
   request(origin+'/api/callback?code=example')
   request('https://other.invalid/')
   assert.equal(intercepted,undefined)
+  request(origin+'/index.html')
+  assert.equal(await intercepted,saved.get('/'))
   request(origin+'/data/readings/100.json')
   assert.deepEqual(await (await intercepted).json(),{reading:'example'})
+  saved.delete('/data/readings/033.json')
+  request(origin+'/data/readings/033.json')
+  assert.deepEqual(await (await intercepted).json(),{reading:'on demand'})
+  assert.deepEqual(await saved.get('/data/readings/033.json').json(),{reading:'on demand'})
+})
+
+test('account can show installation, unsynced logout and storage errors in the same dialog', async () => {
+  const ui={}, root={querySelector:()=>null}
+  let focused=0
+  const popup={
+    open:false,
+    showModal(){assert(!this.open,'dialog already open');this.open=true},
+    close(){this.open=false},
+    querySelector(){return {focus(){focused++}}}
+  }
+  const context={
+    document:{
+      querySelector:sel=>sel==='#app'?root:sel==='#popup'?popup:null,
+      addEventListener(key,fn){ui[key]=fn}
+    },
+    window:{addEventListener(){}},navigator:{},scrollTo(){},
+    localStorage:{getItem:()=>null,removeItem(){}},
+    setTimeout(){},clearTimeout(){},AbortController,
+    fetch:async()=>new Response('',{status:401})
+  }
+  runInNewContext(read('app.js'),context)
+  await new Promise(resolve=>setImmediate(resolve))
+  const click=action=>ui.click({target:{closest:()=>({dataset:{action}})}})
+  await click('account')
+  await click('install')
+  assert.match(popup.innerHTML,/Install Ham 100/)
+  await click('dismiss')
+  await click('account')
+  await click('logout')
+  assert.match(popup.innerHTML,/Erase my local progress/)
+  context.trouble()
+  assert.match(popup.innerHTML,/Signal jammed/)
+  assert.equal(focused,3)
+})
+
+test('reading download follows service worker control and retries on reconnect during sign-in', async () => {
+  const events={}, posted=[], root={querySelector:()=>null}
+  const worker={
+    addEventListener(key,fn){events[key]=fn}, register:async()=>({}),ready:Promise.resolve({})
+  }
+  const context={
+    document:{querySelector:sel=>sel==='#app'?root:null,addEventListener(){}},
+    window:{addEventListener(key,fn){events[key]=fn}},navigator:{serviceWorker:worker},
+    localStorage:{getItem:key=>key==='ham100:ticket'?'ticket':null},
+    scrollTo(){},setTimeout(){},clearTimeout(){},AbortController,
+    fetch:async()=>new Response('',{status:401})
+  }
+  runInNewContext(read('app.js'),context)
+  assert.match(root.innerHTML,/On standby/)
+  await new Promise(resolve=>setImmediate(resolve))
+  worker.controller={postMessage:data=>posted.push(data)}
+  events.controllerchange()
+  events.online()
+  assert.deepEqual(posted,['download','retry'])
 })
 
 test('installed app prompts for a code and accepts a retry after a separate browser callback', async () => {

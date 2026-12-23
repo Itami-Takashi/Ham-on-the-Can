@@ -43,7 +43,8 @@ function show(html, reset=true) {
 }
 function modal(html) {
   popup.innerHTML = button('dismiss',icon('close'),'plain close','aria-label="Close"')+html
-  popup.showModal()
+  if (!popup.open) popup.showModal()
+  else popup.querySelector('button').focus()
 }
 function trouble() {
   clearTimeout(ticker)
@@ -129,17 +130,18 @@ async function json(url) {
   return res.json()
 }
 async function boot(notice='') {
-  const res = await api('me').catch(()=>null)
-  const remote = res?.ok ? await res.json() : null
   if (localStorage.getItem(pending)) {
     waiting()
     ticker = setTimeout(()=>finish().catch(trouble),500)
     return
   }
+  const res = await api('me').catch(()=>null)
+  const remote = res?.ok ? await res.json() : null
   if (res?.status===401) localStorage.removeItem(last)
   const user = remote?.user ?? localStorage.getItem(last)
   if (!['1','2'].includes(user)) {
     study = null
+    currentUser = null
     welcome(notice || (!res ? 'Connect once to sign in and download your lessons.' : ''))
     return
   }
@@ -162,11 +164,12 @@ async function update() {
   const engine = study
   const before = JSON.stringify([study.state,study.other])
   sync='saving'
-  const status = document.querySelector('#sync')
+  let status = document.querySelector('#sync')
   if (status) status.textContent=syncText[sync]
   const result = await engine.sync().catch(()=>'offline')
   if (engine!==study) return
   sync=result
+  status = document.querySelector('#sync')
   if (status) status.textContent=syncText[sync]
   if (before !== JSON.stringify([study.state,study.other])) await render(false)
 }
@@ -330,6 +333,7 @@ async function eventAction(node) {
     localStorage.removeItem(last)
     study.discardLocal()
     study=null
+    currentUser=null
     popup.close()
     return welcome()
   }
@@ -374,8 +378,8 @@ document.addEventListener('submit', event=>{
   event.preventDefault()
   finish(new FormData(event.target).get('code')).catch(trouble)
 })
-function download() {
-  navigator.serviceWorker?.controller?.postMessage('download')
+function download(retry=false) {
+  navigator.serviceWorker?.controller?.postMessage(retry?'retry':'download')
 }
 function resumeSync() {
   if (document.hidden) return
@@ -386,7 +390,7 @@ function resumeSync() {
     update()
   }
 }
-window.addEventListener('online',()=>{download(); resumeSync()})
+window.addEventListener('online',()=>{download(true); resumeSync()})
 document.addEventListener('visibilitychange',resumeSync)
 window.addEventListener('storage',event=>{
   if ((event.key===last && event.newValue!==currentUser) ||
@@ -399,7 +403,9 @@ if ('serviceWorker' in navigator) {
     const indicator=document.querySelector('#pack')
     if (indicator) indicator.textContent=pack
   })
-  navigator.serviceWorker.register('/sw.js').then(download).catch(()=>{
+  // First install can claim the page after registration resolves.
+  navigator.serviceWorker.addEventListener('controllerchange',()=>download())
+  navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>download()).catch(()=>{
     pack='Offline setup failed. Reload when connected.'
     notify(pack)
   })
