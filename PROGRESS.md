@@ -7,8 +7,8 @@ Cloudflare Workers serves the app. The D1 tables are ready. The API stays locked
 ## Verified
 
 - All 31 tests passed with `node --test`.
-- WebKit and Chromium passed offline study and recovery tests with simulated accounts.
-- Chromium reached the deployed site using public DNS, cached the course and reopened offline.
+- Local Playwright tests in WebKit and Edge passed offline study and recovery checks with simulated accounts.
+- Edge reached the deployed site using public DNS, cached the course and reopened offline.
 
 ## Next session
 
