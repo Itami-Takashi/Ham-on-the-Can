@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 254" role="img" aria-labelledby="title desc">
+  <title id="title">Figure T-1</title>
+  <desc id="desc">Two terminals on the left. The upper lead crosses zigzag 1 to the vertical bar inside circle 2. The upper branch runs through dome 3 and alternating long and short lines 4. The lower branch points outward to the same three slanted strokes seen at 5 below the lower terminal.</desc>
+  <rect width="330" height="254" fill="white"/>
+  <g stroke="#101820" fill="none" stroke-width="2" stroke-linejoin="round">
+    <path d="M10 118l10 6-10 6m10-6h14M10 144l10 6-10 6m10-6h14"/>
+    <circle cx="40" cy="124" r="6"/>
+    <circle cx="40" cy="150" r="6"/>
+    <path d="M46 124H80l3-11 6 22 6-22 6 22 6-22 6 22 3-11h60"/>
+    <circle cx="183" cy="124" r="34"/>
+    <path stroke-width="5" d="M176 100v48"/>
+    <path d="M176 116l30-17V62h31v-8a6 6 0 0 1 12 0v8h29v34M176 132l30 17v34"/>
+    <path fill="#101820" d="M204 148l-9-1 3-6Z"/>
+    <path d="M233 58v-6c0-21 20-21 20 0v6Z"/>
+    <path stroke-width="3" d="M259 96h38m-28 9h18m-28 9h38m-28 9h18"/>
+    <path d="M278 123v42M40 156v32"/>
+    <path d="M24 201l6-13h20l-6 13m-10 0l6-13M190 196l6-13h20l-6 13m-10 0l6-13M262 178l6-13h20l-6 13m-10 0l6-13"/>
+  </g>
+  <g fill="#101820" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="21">
+    <text x="98" y="101">1</text>
+    <text x="171" y="80">2</text>
+    <text x="243" y="26">3</text>
+    <text x="311" y="117">4</text>
+    <text x="37" y="227">5</text>
+    <text x="165" y="244" font-size="16">Figure T-1</text>
+  </g>
+</svg>
