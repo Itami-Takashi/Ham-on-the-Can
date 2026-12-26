@@ -6,7 +6,8 @@ Cloudflare Workers and D1 are ready. Microsoft registration is complete. Worker 
 
 ## Verified
 
-- All 31 tests passed with `node --test`.
+- All 32 tests passed with `node --test`.
+- The [Worker login test](tools/check-worker-login.mjs) reproduced a 403 at the Microsoft callback. Enabling `fetch_redirect_error` let the simulated login reach an authenticated session in the local Cloudflare runtime.
 - Local Playwright tests in WebKit and Edge passed offline study and recovery checks with simulated accounts.
 - Using public DNS, Edge loaded the site (200), cached the course and reopened offline. The PC’s default DNS still returned `0.0.0.0`.
 - Signed-out `/api/me` returned 401. Sign-in started with the expected Microsoft directory and callback URL. Pending `/api/finish` returned 202. An invalid callback and a cross-origin sign-in request each returned 403.
